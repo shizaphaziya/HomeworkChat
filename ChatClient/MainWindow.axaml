@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ChatClient.MainWindow"
+        Title="Homework Chat Client (Avalonia)" 
+        Height="480" Width="640"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="15" RowDefinitions="Auto,*,Auto,Auto">
+        <!-- Connection Info -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+            <TextBlock Text="Name:" VerticalAlignment="Center" />
+            <TextBox x:Name="NameTextBox" Width="140" Watermark="Enter nickname" />
+            <Button x:Name="ConnectButton" Content="Connect" Width="90" Click="ConnectButton_Click" />
+            <TextBlock x:Name="OnlineCountTextBlock" Text="Online: 0" VerticalAlignment="Center" FontWeight="Bold" Margin="10,0,0,0" />
+        </StackPanel>
+        
+        <!-- Chat Log -->
+        <ScrollViewer Grid.Row="1" x:Name="ChatScrollViewer">
+            <ListBox x:Name="ChatListBox" />
+        </ScrollViewer>
+        
+        <!-- Message Input -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,10,0,10">
+            <TextBox x:Name="MessageTextBox" Width="510" Watermark="Type a message..." KeyDown="MessageTextBox_KeyDown" />
+            <Button x:Name="SendButton" Content="Send" Width="90" Click="SendButton_Click" />
+        </StackPanel>
+        
+        <!-- Additional Functions (Homework 4) -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10">
+            <Button x:Name="WeatherButton" Content="Get Weather" Width="110" Click="WeatherButton_Click" />
+            <Button x:Name="StatsButton" Content="Get Stats" Width="110" Click="StatsButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
